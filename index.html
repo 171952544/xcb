@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湘潭市农家书屋分布图</title>
+    
+    <!-- 微信分享卡片所需的Open Graph协议标签 -->
+    <meta property="og:title" content="湖南省湘潭市农家书屋" />
+    <meta property="og:description" content="数字化农家书屋管理系统，覆盖湘潭市369个农家书屋点位，为农村文化建设提供现代化服务" />
+    <meta property="og:image" content="shuwu.png" />
+    <meta property="og:url" content="" />
+    <meta property="og:type" content="website" />
+    
+    <!-- 微信特定的meta标签 -->
+    <meta name="wechat-share-title" content="湖南省湘潭市农家书屋" />
+    <meta name="wechat-share-desc" content="数字化农家书屋管理系统，覆盖湘潭市369个农家书屋点位" />
+    <meta name="wechat-share-img" content="shuwu.png" />
+    
+    <!-- 其他平台分享支持 -->
+    <meta name="twitter:title" content="湖南省湘潭市农家书屋" />
+    <meta name="twitter:description" content="数字化农家书屋管理系统，覆盖湘潭市369个农家书屋点位，为农村文化建设提供现代化服务" />
+    <meta name="twitter:image" content="shuwu.png" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 导入Google字体 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+        body {
+            font-family: 'Noto Sans SC', 'Microsoft YaHei', '微软雅黑', sans-serif;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-color: #f0f0f0; /* 兜底颜色 */
+            min-height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* 背景动画元素 - 增强版 */
+        .background-shapes {
+            position: fixed; /* 固定定位与body一起移动 */
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 70%, transparent 100%);
+            animation: float 8s ease-in-out infinite;
+            backdrop-filter: blur(1px);
+        }
+
+        .shape:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            top: 15%;
+            left: 15%;
+            animation-delay: 0s;
+            animation-duration: 10s;
+        }
+
+        .shape:nth-child(2) {
+            width: 180px;
+            height: 180px;
+            top: 55%;
+            left: 75%;
+            animation-delay: 2s;
+            animation-duration: 12s;
+        }
+
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 75%;
+            left: 25%;
+            animation-delay: 4s;
+            animation-duration: 9s;
+        }
+
+        .shape:nth-child(4) {
+            width: 150px;
+            height: 150px;
+            top: 25%;
+            left: 65%;
+            animation-delay: 1s;
+            animation-duration: 11s;
+        }
+        
+        .shape:nth-child(5) {
+            width: 80px;
+            height: 80px;
+            top: 40%;
+            left: 40%;
+            animation-delay: 3s;
+            animation-duration: 8s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translateY(-30px) translateX(10px) rotate(90deg);
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateY(-20px) translateX(0px) rotate(180deg);
+                opacity: 0.7;
+            }
+            75% {
+                transform: translateY(-30px) translateX(-10px) rotate(270deg);
+                opacity: 0.8;
+            }
+        }
+
+        .container {
+            background-image: url('bc.png');
+            background-size: 100% 100%;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 40px 30px;
+            text-align: center;
+            max-width: min(90vw, 640px); /* 使用视口宽度和最大宽度 */
+            width: 95%;
+            max-height: 90dvh; /* 限制最大高度为视口的90% */
+            overflow-y: auto; /* 内容超出时允许滚动 */
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+            margin: auto;
+            /* 添加细微的边框光效 */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25), 0 5px 15px rgba(0, 0, 0, 0.15);
+            object-fit: cover;
+            border: 5px solid #fff;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            /* 添加光晕效果 */
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+        
+        .logo:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        /* Logo加载失败时的备用样式 */
+        .logo-placeholder {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #1e3f8a, #2a9d8f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5em;
+            color: white;
+            border: 5px solid #fff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25), 0 5px 15px rgba(0, 0, 0, 0.15);
+            margin: 0 auto;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
+        .logo-error {
+            display: none;
+        }
+
+        .title {
+            font-size: 1.5em;
+            font-weight: 900;
+            color: #0a2463;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: slideInLeft 1s ease-out 0.5s both;
+            line-height: 1.2;
+            background: linear-gradient(45deg, #0a2463, #1e3f8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #4a5568;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            animation: slideInRight 1s ease-out 0.7s both;
+            font-weight: 500;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 25px 0;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #1e3f8a;
+            display: block;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-item:hover .stat-number {
+            transform: scale(1.05);
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            color: #718096;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .stat-item:nth-child(2) .stat-number {
+            color: #d8315b;
+        }
+        
+        .stat-item:nth-child(3) .stat-number {
+            color: #2a9d8f;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            min-width: 150px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #1e3f8a, #166088);
+            color: white;
+            box-shadow: 0 10px 25px rgba(30, 63, 138, 0.4), 0 5px 15px rgba(30, 63, 138, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(30, 63, 138, 0.6), 0 5px 15px rgba(30, 63, 138, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #95a5a6, #7f8c8d);
+            color: white;
+            box-shadow: 0 5px 15px rgba(149, 165, 166, 0.4);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(149, 165, 166, 0.6);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+            animation: fadeIn 1s ease-out 1.4s both;
+        }
+
+        .feature-item {
+            background: linear-gradient(135deg, rgba(30, 63, 138, 0.1), rgba(30, 63, 138, 0.05));
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 4px solid #1e3f8a;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-item:nth-child(2) {
+            background: linear-gradient(135deg, rgba(216, 49, 91, 0.1), rgba(216, 49, 91, 0.05));
+            border-left-color: #d8315b;
+        }
+
+        .feature-item:nth-child(3) {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.1), rgba(42, 157, 143, 0.05));
+            border-left-color: #2a9d8f;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .feature-title {
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .feature-desc {
+            font-size: 0.95em;
+            color: #718096;
+            line-height: 1.5;
+        }
+
+        /* 全面响应式设计 */
+        @media (max-width: 1024px) {
+            .container {
+                max-width: 90%;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 30px 20px;
+                margin: 10px;
+                max-width: 95%;
+            }
+            
+            .title {
+                font-size: 2em;
+                line-height: 1.2;
+            }
+            
+            .subtitle {
+                font-size: 1.1em;
+                line-height: 1.5;
+            }
+            
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .logo-placeholder {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5em;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 2em;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 1em;
+                min-width: 140px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .feature-item {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+                margin: 5px;
+            }
+
+            .title {
+                font-size: 1.8em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logo-placeholder {
+                width: 80px;
+                height: 80px;
+                font-size: 2em;
+            }
+
+            .stat-number {
+                font-size: 1.8em;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+                min-width: 120px;
+            }
+
+            .feature-item {
+                padding: 12px;
+            }
+        }
+
+        /* 小屏设备优化 */
+        @media (max-width: 320px) {
+            .container {
+                padding: 15px 10px;
+            }
+
+            .title {
+                font-size: 1.6em;
+            }
+
+            .subtitle {
+                font-size: 0.9em;
+            }
+
+            .logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .logo-placeholder {
+                width: 70px;
+                height: 70px;
+                font-size: 1.8em;
+            }
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景装饰元素 -->
+    <div class="background-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="container">
+        <!-- Logo区域 -->
+        <div class="logo-container">
+            <img src="shuwu.png" alt="农家书屋Logo" class="logo" id="mainLogo">
+            <div class="logo-placeholder logo-error" id="logoPlaceholder">
+                📚
+            </div>
+        </div>
+
+        <!-- 标题 -->
+        <h1 class="title">湘潭市农家书屋分布图</h1>
+        
+        <!-- 副标题 -->
+        <p class="subtitle">
+            <strong>突出"农"的特点</strong><br>
+            <strong>注重"家"的氛围</strong><br>
+            <strong>丰富"书"的内涵</strong><br>
+            <strong>不失"屋"的本色</strong><br>
+        </p>
+
+      
+
+        <!-- 按钮组 -->
+        <div class="btn-group">
+            <a href="湘潭市农家书屋一栏图.html" class="btn btn-primary" id="enterMap">
+                进入地图
+                <div class="loading" style="display: none;" id="loading"></div>
+            </a>
+        </div>
+
+        <!-- 功能特色 -->
+        <div class="features" id="features" style="display: none;">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📍</div>
+                    <div class="feature-title">精准定位</div>
+                    <div class="feature-desc">基于GCJ-02坐标系，精确标记每个书屋位置</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏷️</div>
+                    <div class="feature-title">分类管理</div>
+                    <div class="feature-desc">A类做优做强类155个，B类提高完善类214个</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">响应式设计</div>
+                    <div class="feature-desc">支持桌面和移动设备，随时随地查看</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 显示功能特色
+        function showFeatures() {
+            const features = document.getElementById('features');
+            if (features.style.display === 'none') {
+                features.style.display = 'block';
+            } else {
+                features.style.display = 'none';
+            }
+        }
+
+        // 进入地图按钮动画
+        document.getElementById('enterMap').addEventListener('click', function(e) {
+            const loading = document.getElementById('loading');
+            this.style.opacity = '0.7';
+            loading.style.display = 'inline-block';
+            
+            // 模拟加载时间
+            setTimeout(() => {
+                // 这里会自动跳转到地图页面
+            }, 1000);
+        })
+
+        // Logo加载错误处理
+        function handleLogoError() {
+            const mainLogo = document.getElementById('mainLogo');
+            const logoPlaceholder = document.getElementById('logoPlaceholder');
+            
+            if (mainLogo.complete) {
+                // 图片已经加载完成
+                if (mainLogo.naturalWidth === 0) {
+                    // 图片加载失败
+                    mainLogo.style.display = 'none';
+                    logoPlaceholder.style.display = 'flex';
+                } else {
+                    // 图片加载成功
+                    mainLogo.style.display = 'block';
+                    logoPlaceholder.style.display = 'none';
+                }
+            } else {
+                // 图片还在加载中，添加错误事件监听
+                mainLogo.onerror = function() {
+                    this.style.display = 'none';
+                    logoPlaceholder.style.display = 'flex';
+                };
+                mainLogo.onload = function() {
+                    if (this.naturalWidth === 0) {
+                        this.style.display = 'none';
+                        logoPlaceholder.style.display = 'flex';
+                    } else {
+                        this.style.display = 'block';
+                        logoPlaceholder.style.display = 'none';
+                    }
+                };
+            }
+        }
+
+        // 页面加载完成后的欢迎动画
+        window.addEventListener('load', function() {
+            document.body.style.animation = 'fadeIn 0.5s ease-in';
+            handleLogoError();
+        })
+
+        // 随机背景形状移动
+        function animateShapes() {
+            const shapes = document.querySelectorAll('.shape');
+            shapes.forEach((shape, index) => {
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                shape.style.left = x + '%';
+                shape.style.top = y + '%';
+            });
+        }
+
+        // 每5秒随机移动背景形状
+        setInterval(animateShapes, 5000);
+
+        // 鼠标移动效果
+        document.addEventListener('mousemove', function(e) {
+            const shapes = document.querySelectorAll('.shape');
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.02;
+                const x = e.clientX * speed;
+                const y = e.clientY * speed;
+                shape.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+        
+        // 微信分享配置（如需更高级的分享控制，可在这里添加微信JSSDK的初始化代码）
+        // 注意：实际部署时，需要替换appId并通过后端接口获取签名等信息
+        function initWechatShare() {
+            // 检查是否在微信环境中
+            const isWechat = /MicroMessenger/i.test(navigator.userAgent);
+            if (isWechat) {
+                console.log('在微信环境中，可进行自定义分享配置');
+                // 这里可以添加微信JSSDK的配置代码
+                // wx.config({
+                //     debug: false,
+                //     appId: '', // 必填，公众号的唯一标识
+                //     timestamp: '', // 必填，生成签名的时间戳
+                //     nonceStr: '', // 必填，生成签名的随机串
+                //     signature: '', // 必填，签名
+                //     jsApiList: ['onMenuShareTimeline', 'onMenuShareAppMessage'] // 必填，需要使用的JS接口列表
+                // });
+                // 
+                // wx.ready(function() {
+                //     // 分享到朋友圈
+                //     wx.onMenuShareTimeline({
+                //         title: '湖南省湘潭市农家书屋',
+                //         link: window.location.href,
+                //         imgUrl: 'shuwu.png',
+                //         success: function() {
+                //             console.log('分享成功');
+                //         }
+                //     });
+                //     
+                //     // 分享给朋友
+                //     wx.onMenuShareAppMessage({
+                //         title: '湖南省湘潭市农家书屋',
+                //         desc: '数字化农家书屋管理系统，覆盖湘潭市369个农家书屋点位',
+                //         link: window.location.href,
+                //         imgUrl: 'shuwu.png',
+                //         type: '',
+                //         dataUrl: '',
+                //         success: function() {
+                //             console.log('分享成功');
+                //         }
+                //     });
+                // });
+            }
+        }
+        
+        // 页面加载完成后初始化微信分享
+        window.addEventListener('load', function() {
+            initWechatShare();
+        });
+    </script>
+</body>
+</html>
